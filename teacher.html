@@ -1,0 +1,97 @@
+<!-- teacher.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Teacher Dashboard</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<header class="navbar">
+  <div class="inner container">
+    <div class="brand"><img src="assets/logo.png" alt="" width="28" height="28"/> Teacher</div>
+    <nav class="links">
+      <a href="index.html">Home</a>
+      <a href="student.html">Student</a>
+      <a href="teacher.html" class="active">Teacher</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="card">
+    <h3>Welcome</h3>
+    <div id="welcome" class="status">Loading...</div>
+    <div class="actions">
+      <button class="btn outline" id="logout">Logout</button>
+    </div>
+  </div>
+
+  <div class="grid grid-2" style="margin-top:1rem;">
+    <div class="card">
+      <h3>Upload note / DPP</h3>
+      <div class="row">
+        <input class="input" id="note-title" placeholder="Title"/>
+        <input class="input" id="note-tags" placeholder="Tags (comma separated)"/>
+      </div>
+      <textarea class="textarea" id="note-desc" placeholder="Description" style="margin-top:0.5rem;"></textarea>
+      <input type="file" id="note-file" style="margin-top:0.5rem;"/>
+      <div class="actions" style="margin-top:0.5rem;">
+        <button class="btn secondary" id="upload-note">Upload</button>
+      </div>
+      <div id="note-result" class="status" style="margin-top:0.5rem;"></div>
+    </div>
+
+    <div class="card">
+      <h3>Create mock test</h3>
+      <input class="input" id="test-title" placeholder="Test title"/>
+      <input class="input" id="test-duration" type="number" placeholder="Duration (minutes)" style="margin-top:0.5rem;"/>
+      <div id="questions" style="margin-top:0.5rem;"></div>
+      <div class="actions" style="margin-top:0.5rem;">
+        <button class="btn outline" id="add-q">Add question</button>
+        <button class="btn secondary" id="save-test">Save test</button>
+      </div>
+      <div id="test-result" class="status" style="margin-top:0.5rem;"></div>
+    </div>
+  </div>
+
+  <div class="grid grid-2" style="margin-top:1rem;">
+    <div class="card">
+      <h3>Mark attendance</h3>
+      <div id="att-date" class="status"></div>
+      <table class="table">
+        <thead><tr><th>Roll</th><th>Name</th><th>Status</th></tr></thead>
+        <tbody id="att-table"></tbody>
+      </table>
+      <div class="actions" style="margin-top:0.5rem;">
+        <button class="btn secondary" id="save-att">Save attendance</button>
+      </div>
+      <div id="att-result" class="status" style="margin-top:0.5rem;"></div>
+    </div>
+
+    <div class="card">
+      <h3>Publish notice</h3>
+      <input class="input" id="notice-title" placeholder="Notice title"/>
+      <textarea class="textarea" id="notice-body" placeholder="Details" style="margin-top:0.5rem;"></textarea>
+      <div class="actions" style="margin-top:0.5rem;">
+        <button class="btn secondary" id="publish-notice">Publish</button>
+      </div>
+      <div id="notice-result" class="status" style="margin-top:0.5rem;"></div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1rem;">
+    <h3>Class performance</h3>
+    <div id="perf" class="muted">Loading...</div>
+  </div>
+</main>
+
+<footer class="footer">&copy; 2025 Class 10 Hindi Portal</footer>
+
+<script type="module" src="js/firebase.js"></script>
+<script type="module" src="js/auth.js"></script>
+<script type="module" src="js/common.js"></script>
+<script type="module" src="js/teacher.js"></script>
+</body>
+</html>

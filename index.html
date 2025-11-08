@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Class 10 Hindi Portal</title>
+  <link rel="stylesheet" href="css/style.css"/>                              modify the ui 
+</head>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="inner container">
+      <div class="brand">
+        <img src="assets/logo.png" alt="Logo" width="28" height="28"/>
+        Class 10 Hindi Portal
+      </div>
+      <nav class="links">
+        <a href="index.html" class="active">Home</a>
+        <a href="student.html">Student</a>
+        <a href="teacher.html">Teacher</a>
+      </nav>
+    </div>
+  </header>
+ 
+
+
+
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="container">
+      <h1>Welcome to Class 10 Hindi Digital Portal</h1>
+      <p>Accurate CBSE syllabus, notes, tests, attendance, and performance — all in one place.</p>
+      <div class="actions" style="justify-content:center">
+        <a class="btn primary" href="#accounts">Choose Account</a>
+        <a class="btn outline" href="teacher.html">Teacher Dashboard</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Content -->
+  <main class="container">
+    <!-- About / Notice / Feedback -->
+    <div class="grid grid-3">
+      <div class="card">
+        <h3>About</h3>
+        <p class="muted">This portal supports structured learning with notes, mock tests, attendance tracking, notices, and analytics.</p>
+        <div class="kv">
+          <div class="item">Modern UI</div>
+          <div class="item">Firebase Powered</div>
+          <div class="item">CBSE-Aligned</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Notice Board</h3>
+        <div id="notice-list" class="muted">Loading latest notices...</div>
+      </div>
+
+      <div class="card">
+        <h3>Feedback</h3>
+        <blockquote>
+          “I improved from 62% to 82% using the mock tests and notes. The analytics showed me exactly where to focus.”
+        </blockquote>
+        <div class="status">— Student, Section A</div>
+      </div>
+    </div>
+
+    <!-- Syllabus -->
+    <div class="card" style="margin-top:1rem;">
+      <h3>Syllabus Overview</h3>
+      <div id="syllabus">Loading syllabus...</div>
+    </div>
+
+    <!-- Account Selector -->
+    <div id="accounts" class="card" style="margin-top:1rem;">
+      <h3>Account Selector</h3>
+      <div class="row" style="align-items:center;">
+        <div>
+          <span class="tag">Teacher</span>
+          <p class="muted">Log in as teacher to upload notes, create tests, mark attendance, and publish notices.</p>
+          <button class="btn secondary" id="login-teacher">Use Teacher Account</button>
+        </div>
+        <div>
+          <span class="tag">Students</span>
+          <input type="text" id="search" class="input" placeholder="Search by name or roll...">
+          <table class="table" style="margin-top:0.5rem;">
+            <thead>
+              <tr><th>Roll</th><th>Name</th><th>Action</th></tr>
+            </thead>
+            <tbody id="student-table"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Contributors Section -->
+<div class="card" style="margin-top:1rem;">
+  <h3>Contributors</h3>
+  <div class="grid grid-2">
+    <div class="card">
+      <h4>K. (Lead Developer)</h4>
+      <p class="muted">Designed and implemented the portal with modern UI, Firebase integration, and CBSE Hindi syllabus accuracy.</p>
+    </div>
+    <div class="card">
+      <h4>Rajiv Sir (Teacher)</h4>
+      <p class="muted">Provided syllabus guidance, test content, and ensured alignment with classroom needs.</p>
+    </div>
+    <div class="card">
+      <h4>Student Volunteers</h4>
+      <p class="muted">Tested the portal, gave feedback on usability, and helped refine the dashboard experience.</p>
+    </div>
+    <div class="card">
+      <h4>Community Support</h4>
+      <p class="muted">Helped with debugging, UI suggestions, and motivational content for learners.</p>
+    </div>
+  </div>
+</div>
+
+<!-- Feedback Section -->
+<div class="card" style="margin-top:1rem;">
+  <h3>Feedback</h3>
+  <div class="grid grid-2">
+    <div class="card">
+      <blockquote>
+        “This portal made Hindi grammar so much easier to understand. The notes and mock tests gave me confidence.”
+      </blockquote>
+      <div class="status">— Aarav Gupta, Roll 1</div>
+    </div>
+    <div class="card">
+      <blockquote>
+        “I liked the attendance and performance analytics. It motivated me to stay consistent and improve.”
+      </blockquote>
+      <div class="status">— Aditi Sharma, Roll 2</div>
+    </div>
+    <div class="card">
+      <blockquote>
+        “The syllabus overview helped me plan my revision. Everything is in one place, which saves time.”
+      </blockquote>
+      <div class="status">— Arjun Singh, Roll 3</div>
+    </div>
+    <div class="card">
+      <blockquote>
+        “Mock tests with timers felt just like the real exam. It reduced my stress before the board exams.”
+      </blockquote>
+      <div class="status">— Ananya Roy, Roll 4</div>
+    </div>
+  </div>
+</div>
+
+
+  <!-- Footer -->
+  <footer class="footer">
+    &copy; 2025 Class 10 Hindi Portal — Made for students and teachers
+  </footer>
+
+  <!-- Scripts -->
+  <script type="module" src="js/firebase.js"></script>
+  <script type="module" src="js/auth.js"></script>
+  <script type="module" src="js/common.js"></script>
+
+  <script type="module">
+    import { teacher, students, setSession } from "./js/auth.js";
+    import { el } from "./js/common.js";
+    import { getFirestore, collection, getDocs, query, orderBy, limit, doc, getDoc } 
+      from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+    const db = window._db;
+
+    // Render students
+    const tbody = document.getElementById("student-table");
+    function renderStudents(list) {
+      tbody.innerHTML = "";
+      list.forEach(s => {
+        const tr = document.createElement("tr");
+        tr.appendChild(el("td", {}, [String(s.roll)]));
+        tr.appendChild(el("td", {}, [s.name]));
+        const btn = el("button", { class: "btn primary", onClick: () => {
+          setSession({ ...s, role: "student" });
+          location.href = "student.html";
+        }}, ["Use"]);
+        tr.appendChild(el("td", {}, [btn]));
+        tbody.appendChild(tr);
+      });
+    }
+    renderStudents(students);
+
+    // Search
+    document.getElementById("search").addEventListener("input", e => {
+      const q = e.target.value.toLowerCase();
+      const filtered = students.filter(s =>
+        s.name.toLowerCase().includes(q) || String(s.roll).includes(q)
+      );
+      renderStudents(filtered);
+    });
+
+    // Teacher login
+    document.getElementById("login-teacher").addEventListener("click", () => {
+      setSession(teacher);
+      location.href = "teacher.html";
+    });
+
+    // Load notices
+    async function loadNotices() {
+      const listEl = document.getElementById("notice-list");
+      try {
+        const qs = query(collection(db, "notices"), orderBy("createdAt", "desc"), limit(5));
+        const snap = await getDocs(qs);
+        if (snap.empty) { listEl.textContent = "No notices yet."; return; }
+        const ul = el("ul");
+        snap.forEach(doc => {
+          const n = doc.data();
+          ul.appendChild(el("li", {}, [`${n.title} — ${new Date(n.createdAt).toLocaleString("en-IN")}`]));
+        });
+        listEl.innerHTML = "";
+        listEl.appendChild(ul);
+      } catch (e) { listEl.textContent = "Failed to load notices."; }
+    }
+    loadNotices();
+
+    // Load syllabus
+    async function loadSyllabus() {
+      const syEl = document.getElementById("syllabus");
+      try {
+        const d = await getDoc(doc(db, "meta", "syllabus"));
+        if (!d.exists()) { syEl.textContent = "Syllabus not available."; return; }
+        const s = d.data();
+        const wrap = el("div", { class: "grid grid-2" });
+        s.units.forEach(u => {
+          const card = el("div", { class: "card" }, [
+            el("h3", {}, [u.title]),
+            el("div", { class: "kv" }, u.topics.map(t => el("div", { class: "item" }, [t])))
+          ]);
+          wrap.appendChild(card);
+        });
+        syEl.innerHTML = "";
+        syEl.appendChild(wrap);
+      } catch (e) { syEl.textContent = "Failed to load syllabus."; }
+    }
+    loadSyllabus();
+  </script>
+</body>
+</html>

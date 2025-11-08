@@ -1,0 +1,59 @@
+<!-- student.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Dashboard</title>
+  <link rel="stylesheet" href="css/style.css"/>
+</head>
+<body>
+<header class="navbar">
+  <div class="inner container">
+    <div class="brand"><img src="assets/logo.png" alt="" width="28" height="28"/> Student</div>
+    <nav class="links">
+      <a href="index.html">Home</a>
+      <a href="student.html" class="active">Student</a>
+      <a href="teacher.html">Teacher</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+  <div class="card">
+    <h3>Welcome</h3>
+    <div id="welcome" class="status">Loading your profile...</div>
+    <div class="actions">
+      <button class="btn outline" id="logout">Logout</button>
+    </div>
+  </div>
+
+  <div class="grid grid-3" style="margin-top:1rem;">
+    <div class="card">
+      <h3>Notes & DPPs</h3>
+      <div id="notes-list" class="muted">Loading notes...</div>
+    </div>
+    <div class="card">
+      <h3>Mock tests</h3>
+      <div id="tests-list" class="muted">Loading tests...</div>
+    </div>
+    <div class="card">
+      <h3>Attendance</h3>
+      <div id="attendance" class="muted">Loading attendance...</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:1rem;">
+    <h3>Performance analytics</h3>
+    <div id="analytics" class="muted">Loading analytics...</div>
+  </div>
+</main>
+
+<footer class="footer">&copy; 2025 Class 10 Hindi Portal</footer>
+
+<script type="module" src="js/firebase.js"></script>
+<script type="module" src="js/auth.js"></script>
+<script type="module" src="js/common.js"></script>
+<script type="module" src="js/student.js"></script>
+</body>
+</html>
